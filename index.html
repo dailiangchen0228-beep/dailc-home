@@ -605,5 +605,28 @@
         });
       })();
     </script>
+  
+    <!-- 背景音乐：Meditation Impromptu 01 · Kevin MacLeod (CC BY) -->
+    <audio id="bgm" src="/music/Meditation-Impromptu-01.mp3" loop preload="auto"></audio>
+    <button id="bgmBtn" aria-label="背景音乐开关" style="position:fixed;right:16px;bottom:16px;z-index:99;width:46px;height:46px;border-radius:999px;border:1px solid rgba(128,110,80,.35);background:rgba(255,253,248,.92);color:#c96f2e;font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)">♪</button>
+    <script>
+      (function(){
+        var audio=document.getElementById('bgm'),btn=document.getElementById('bgmBtn');
+        var off=localStorage.getItem('bgmOff')==='1';
+        function paint(){btn.textContent=audio.paused?'♪':'❚❚';btn.style.opacity=audio.paused?'.75':'1'}
+        function tryPlay(){if(off)return;audio.volume=.55;var p=audio.play();if(p)p.catch(function(){})}
+        btn.addEventListener('click',function(e){
+          e.stopPropagation();
+          if(audio.paused){off=false;localStorage.removeItem('bgmOff');tryPlay()}
+          else{audio.pause();off=true;localStorage.setItem('bgmOff','1')}
+          paint();
+        });
+        ['click','touchstart','keydown'].forEach(function(ev){
+          document.addEventListener(ev,function h(){tryPlay();document.removeEventListener(ev,h)},{once:true});
+        });
+        audio.addEventListener('play',paint);audio.addEventListener('pause',paint);
+        tryPlay();paint();
+      })();
+    </script>
   </body>
 </html>
