@@ -1,1 +1,8 @@
-{"tracks":[]}
+{"tracks": [
+  {"title": "Carefree", "artist": "Kevin MacLeod · CC BY", "file": "music/Carefree.mp3"},
+  {"title": "Wallpaper", "artist": "Kevin MacLeod · CC BY", "file": "music/Wallpaper.mp3"},
+  {"title": "Meditation Impromptu 01", "artist": "Kevin MacLeod · CC BY", "file": "music/Meditation-Impromptu-01.mp3"},
+  {"title": "Sneaky Snitch", "artist": "Kevin MacLeod · CC BY", "file": "music/Sneaky-Snitch.mp3"},
+  {"title": "Monkeys Spinning Monkeys", "artist": "Kevin MacLeod · CC BY", "file": "music/Monkeys-Spinning-Monkeys.mp3"},
+  {"title": "Local Forecast - Elevator", "artist": "Kevin MacLeod · CC BY", "file": "music/Local-Forecast---Elevator.mp3"}
+]}
