@@ -270,6 +270,48 @@
       }
       .tag.live { color: var(--red); border-color: var(--red); background: var(--red-soft); }
       .tag.open { color: var(--teal); border-color: var(--teal); background: var(--teal-soft); }
+      .tag.private { border-style: dashed; }
+      .card.private { cursor: pointer; }
+      .card.private:hover {
+        transform: none;
+        background: var(--panel);
+        border-color: var(--muted);
+        box-shadow: var(--shadow);
+      }
+      .card.private:focus-visible { outline-color: var(--muted); }
+      .lock {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 2px;
+        padding: 3px 9px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--bg-soft);
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.4;
+        white-space: nowrap;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 50;
+        max-width: calc(100vw - 32px);
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--bg);
+        box-shadow: var(--shadow-hover);
+        font-size: 14px;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 14px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
       .empty {
         display: none;
         text-align: center;
@@ -309,7 +351,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .card, .arrow { transition: none; }
+        .card, .arrow, .toast { transition: none; }
         .card:hover { transform: none; }
       }
     </style>
@@ -349,7 +391,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="searchInput" type="search" placeholder="搜索空间，比如：优惠、菜单、招聘…" aria-label="搜索空间" />
         </label>
-        <p class="toolbar-note">标注「公开访问」的空间可直接打开，其余需登录 Muse 后查看。</p>
+        <p class="toolbar-note">标注「公开访问」的空间可直接打开，「私人空间」请在 Muse 里打开。</p>
       </div>
 
       <p class="empty" id="emptyTip">没找到匹配的空间，换个关键词试试。</p>
@@ -362,41 +404,41 @@
           <span class="count">3 个 · 每天早上更新</span>
         </div>
         <div class="cards">
-          <a class="card" href="https://muse.ai/s/hao-yang-mao-qing-bao-zhan" target="_blank" rel="noopener" data-search="薅羊毛 优惠 折扣 限免 免费 云服务 情报 deals">
+          <article class="card private" tabindex="0" role="button" data-private aria-label="薅羊毛情报站，私人空间，请在 Muse App 里打开" data-search="薅羊毛 优惠 折扣 限免 免费 云服务 情报 deals">
             <div class="card-top">
               <span class="icon red">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h2a2 2 0 0 0 2-2h2a2 2 0 0 1 2 2 2 2 0 0 0 2 2h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 0-2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2 2 2 0 0 0-2-2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0-2-2V9a2 2 0 0 1 2-2z" transform="scale(0.92) translate(1 1)"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r="0.5" fill="currentColor"/><circle cx="14.5" cy="14.5" r="0.5" fill="currentColor"/></svg>
               </span>
-              <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              <span class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>私人</span>
             </div>
             <h3>薅羊毛情报站</h3>
             <p>每日更新的优惠情报：AI 订阅限免、数码折扣、云服务免费额度，一网打尽。</p>
-            <span class="tag live">每日更新</span>
-          </a>
+            <span class="tag private">私人空间 · 在 Muse 里打开</span>
+          </article>
 
-          <a class="card" href="https://muse.ai/s/aizi-xun-tai" target="_blank" rel="noopener" data-search="AI 资讯 新闻 模型 产品 资讯台">
+          <article class="card private" tabindex="0" role="button" data-private aria-label="AI资讯台，私人空间，请在 Muse App 里打开" data-search="AI 资讯 新闻 模型 产品 资讯台">
             <div class="card-top">
               <span class="icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>
               </span>
-              <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              <span class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>私人</span>
             </div>
             <h3>AI资讯台</h3>
             <p>每日 AI 新闻速递：模型发布、产品更新与行业动态，早上扫一眼就够。</p>
-            <span class="tag live">每日更新</span>
-          </a>
+            <span class="tag private">私人空间 · 在 Muse 里打开</span>
+          </article>
 
-          <a class="card" href="https://muse.ai/s/gong-wu-yuan-yu-guo-yang-qi-zhao-pin-qing-bao-zhan" target="_blank" rel="noopener" data-search="公务员 招聘 国考 省考 事业单位 央企 国企 选调 遴选 山东">
+          <article class="card private" tabindex="0" role="button" data-private aria-label="公务员与国央企招聘情报站，私人空间，请在 Muse App 里打开" data-search="公务员 招聘 国考 省考 事业单位 央企 国企 选调 遴选 山东">
             <div class="card-top">
               <span class="icon warm">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M3 13h18"/></svg>
               </span>
-              <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              <span class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>私人</span>
             </div>
             <h3>公务员与国央企招聘情报站</h3>
             <p>国考、省考、选调、事业单位与国央企招聘公告汇总，按报名截止排序，山东优先。</p>
-            <span class="tag live">每日更新</span>
-          </a>
+            <span class="tag private">私人空间 · 在 Muse 里打开</span>
+          </article>
         </div>
       </section>
 
@@ -408,31 +450,31 @@
           <span class="count">3 个</span>
         </div>
         <div class="cards">
-          <a class="card" href="https://muse.ai/s/ba-xi-agentzong-bu" target="_blank" rel="noopener" data-search="八喜 Agent 总部 虚拟办公室 多智能体 团队 悟空 克林 特兰克斯">
+          <article class="card private" tabindex="0" role="button" data-private aria-label="八喜Agent总部，私人空间，请在 Muse App 里打开" data-search="八喜 Agent 总部 虚拟办公室 多智能体 团队 悟空 克林 特兰克斯">
             <div class="card-top">
               <span class="icon red">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2a5.5 5.5 0 0 1 5 4.8"/></svg>
               </span>
-              <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              <span class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>私人</span>
             </div>
             <h3>八喜Agent总部</h3>
             <p>虚拟办公室多智能体团队：八喜坐镇，克林盯优惠，特兰克斯写抖音脚本。</p>
-            <span class="tag">多智能体</span>
-          </a>
+            <span class="tag private">私人空间 · 在 Muse 里打开</span>
+          </article>
 
-          <a class="card" href="https://muse.ai/s/muse-ji-neng-yu-xiang-mu-guan-li-zhong-xin" target="_blank" rel="noopener" data-search="Muse 技能 项目 管理 盘点 inventory skill">
+          <article class="card private" tabindex="0" role="button" data-private aria-label="Muse 技能与项目管理中心，私人空间，请在 Muse App 里打开" data-search="Muse 技能 项目 管理 盘点 inventory skill">
             <div class="card-top">
               <span class="icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
               </span>
-              <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              <span class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>私人</span>
             </div>
             <h3>Muse 技能与项目管理中心</h3>
             <p>技能与项目的只读盘点：分类清单、健康检查、疑似重叠提醒。</p>
-            <span class="tag">工具</span>
-          </a>
+            <span class="tag private">私人空间 · 在 Muse 里打开</span>
+          </article>
 
-          <a class="card" href="https://muse.ai/s/muse-shi-pin-ti-shi-ci-gong-zuo-tai" target="_blank" rel="noopener" data-search="视频 提示词 工作台 prompt 抖音 分段 抽帧">
+          <a class="card" href="https://muse.ai/s/muse-shi-pin-ti-shi-ci-gong-zuo-tai-va78udxe11mp/KyALeEVjQBUSSulZk_ZsbsesUMjoCK4Mwj4FgJubPx8" target="_blank" rel="noopener" data-search="视频 提示词 工作台 prompt 抖音 分段 抽帧">
             <div class="card-top">
               <span class="icon warm">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 10 18-3M8 5.6l2.5 3.6M14 4.6l2.5 3.6"/></svg>
@@ -441,7 +483,7 @@
             </div>
             <h3>Muse 视频提示词工作台</h3>
             <p>六段式视频提示词拼装，长视频自动分段，附抽帧校验与拼接命令。</p>
-            <span class="tag">工具</span>
+            <span class="tag open">公开访问</span>
           </a>
         </div>
       </section>
@@ -466,7 +508,7 @@
             <span class="tag open">公开访问</span>
           </a>
 
-          <a class="card" href="https://muse.ai/s/zhou-mo-yi-biao-pan" target="_blank" rel="noopener" data-search="周末 仪表盘 薛城 枣庄 出游 天气 活动 美食">
+          <a class="card" href="https://muse.ai/s/zhou-mo-yi-biao-pan-xit78udxhxqxmxwxo/5uTH2U-m1Er1kLMSXxTwHS9VdfatFe3Pka-4PMvO_yY" target="_blank" rel="noopener" data-search="周末 仪表盘 薛城 枣庄 出游 天气 活动 美食">
             <div class="card-top">
               <span class="icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
@@ -475,10 +517,10 @@
             </div>
             <h3>周末仪表盘</h3>
             <p>薛城周边的周末去处：天气、本地活动、出游路线与好吃的。</p>
-            <span class="tag">生活</span>
+            <span class="tag open">公开访问</span>
           </a>
 
-          <a class="card" href="https://muse.ai/s/xu-zhou-lv-you-guang-chi-gong-lue" target="_blank" rel="noopener" data-search="徐州 旅游 逛吃 攻略 美食 景点 出行">
+          <a class="card" href="https://muse.ai/s/xu-zhou-lv-you-guang-chi-gong-lue-xrxh78udxlxgyxzd/n3u6hUsdhFp3_O8R3_StJvfes7294lwEYB4-WUCuJaQ" target="_blank" rel="noopener" data-search="徐州 旅游 逛吃 攻略 美食 景点 出行">
             <div class="card-top">
               <span class="icon red">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -487,7 +529,7 @@
             </div>
             <h3>徐州旅游逛吃攻略</h3>
             <p>去徐州逛吃的一份攻略：景点怎么走、好吃的在哪，都排好了。</p>
-            <span class="tag">出行</span>
+            <span class="tag open">公开访问</span>
           </a>
 
           <a class="card" href="https://muse.ai/s/da-ti-lian-xi-fd6xhgxiaxixkxtxx/rkGj5AOVYs0jALCA6ZzOghuVQrbSE3m7brREJK41r-g" target="_blank" rel="noopener" data-search="答题 练习 刷题 考试 学习">
@@ -510,6 +552,8 @@
       <span>© 2026 dailc · 由八喜协助搭建</span>
     </footer>
 
+    <div class="toast" id="privateToast" role="status" aria-live="polite">这是私人空间，请在 Muse App 里打开</div>
+
     <script>
       (function () {
         var input = document.getElementById("searchInput");
@@ -530,6 +574,23 @@
             if (visibleInGroup > 0) anyVisible = true;
           });
           emptyTip.classList.toggle("show", !anyVisible);
+        });
+
+        var toast = document.getElementById("privateToast");
+        var toastTimer = null;
+        function showToast() {
+          toast.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+        }
+        document.querySelectorAll("[data-private]").forEach(function (card) {
+          card.addEventListener("click", showToast);
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              showToast();
+            }
+          });
         });
       })();
     </script>
