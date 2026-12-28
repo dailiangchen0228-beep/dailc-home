@@ -96,7 +96,7 @@
     if(audio.duration)seek.value=audio.currentTime/audio.duration*100;
   });
   seek.addEventListener('input',function(){if(audio.duration)audio.currentTime=seek.value/100*audio.duration});
-  fetch('playlist.json').then(function(r){return r.json()}).then(function(d){
+  fetch('playlist.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){
     tracks=d.tracks||[];render();
   }).catch(function(){list.innerHTML='<div class="empty">歌单加载失败，刷新试试。</div>'});
 })();
